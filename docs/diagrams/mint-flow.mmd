@@ -1,0 +1,14 @@
+%% Cobox UsernameNFT — user-paid mint flow on BNB Smart Chain (Chain ID 56)
+sequenceDiagram
+    participant User as User Wallet
+    participant UN as UsernameNFT (BSC, CBXU)
+    participant T as Treasury (BNB)
+
+    User->>UN: mintUsername(username, metadataURI) + BNB
+    UN->>UN: _collectMintPayment() — require msg.value == mintPrice
+    UN->>UN: validate charset & length (3..32)
+    UN->>UN: require !taken && !reserved && !banned
+    UN->>UN: _safeMint(msg.sender, tokenId)
+    UN-->>User: UsernameNFT minted
+    User->>UN: withdrawTreasury()
+    UN->>T: send BNB to on-chain treasury

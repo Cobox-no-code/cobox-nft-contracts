@@ -1,0 +1,41 @@
+{
+  "name": "cobox-nft-contracts",
+  "version": "1.0.0",
+  "description": "Cobox NFT smart contracts (Username & Environment NFTs) for the Cobox gaming and creator marketplace, deployed on BNB Smart Chain (BSC).",
+  "license": "MIT",
+  "keywords": [
+    "bnb-chain",
+    "bnb-smart-chain",
+    "bsc",
+    "nft",
+    "erc721",
+    "solidity",
+    "hardhat",
+    "cobox",
+    "gaming",
+    "marketplace"
+  ],
+  "homepage": "https://cobox.games",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cobox-games/cobox-nft-contracts.git"
+  },
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "test:gas": "REPORT_GAS=true hardhat test",
+    "coverage": "hardhat coverage",
+    "node": "hardhat node",
+    "deploy:bsc": "hardhat run scripts/deploy.ts --network bscMainnet",
+    "deploy:bsc-testnet": "hardhat run scripts/deploy.ts --network bscTestnet",
+    "verify:bsc": "hardhat run scripts/verify.ts --network bscMainnet",
+    "verify:bsc-testnet": "hardhat run scripts/verify.ts --network bscTestnet"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@openzeppelin/contracts": "^5.0.2",
+    "dotenv": "^16.4.5",
+    "hardhat": "^2.22.0",
+    "typescript": "^5.4.0"
+  }
+}

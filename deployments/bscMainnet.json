@@ -1,0 +1,22 @@
+{
+  "network": "BNB Smart Chain Mainnet",
+  "chainId": 56,
+  "blockExplorer": "https://bscscan.com",
+  "deployedAt": "2025-01-01T00:00:00.000Z",
+  "deployer": "0x0000000000000000000000000000000000000000",
+  "admin": "0x0000000000000000000000000000000000000000",
+  "treasury": "0x0000000000000000000000000000000000000000",
+  "contracts": {
+    "UsernameNFT": {
+      "address": "0xbaa0ef80cec0b2efc93cc7fb70e528b4366fba96",
+      "symbol": "CBXU",
+      "mintPrice": "0"
+    },
+    "EnvironmentNFT": {
+      "address": "0x79D5be51CE95F2ca034a34a590aa739A10142ad6",
+      "symbol": "CBXE",
+      "mintPrice": "0"
+    }
+  },
+  "_note": "Verify each address on https://bscscan.com before publishing. Confirm the contract-to-address mapping is correct (CBXU = UsernameNFT, CBXE = EnvironmentNFT)."
+}

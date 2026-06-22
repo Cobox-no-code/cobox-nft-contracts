@@ -1,0 +1,43 @@
+{
+  "$schema": "https://docs.bnbchain.org",
+  "project": "Cobox NFT Contracts",
+  "description": "On-chain identity (Username NFT) and creator world (Environment NFT) contracts for the Cobox gaming and creator marketplace, deployed on BNB Smart Chain.",
+  "ecosystem": "BNB Chain",
+  "primaryNetwork": "bsc-mainnet",
+  "networks": {
+    "bsc-mainnet": {
+      "name": "BNB Smart Chain Mainnet",
+      "chainId": 56,
+      "currencySymbol": "BNB",
+      "rpcUrls": [
+        "https://bsc-dataseed.bnbchain.org",
+        "https://bsc-dataseed1.bnbchain.org",
+        "https://bsc-dataseed2.bnbchain.org"
+      ],
+      "blockExplorerUrl": "https://bscscan.com",
+      "role": "production"
+    },
+    "bsc-testnet": {
+      "name": "BNB Smart Chain Testnet",
+      "chainId": 97,
+      "currencySymbol": "tBNB",
+      "rpcUrls": [
+        "https://data-seed-prebsc-1-s1.bnbchain.org:8545"
+      ],
+      "blockExplorerUrl": "https://testnet.bscscan.com",
+      "role": "staging"
+    }
+  },
+  "contracts": {
+    "UsernameNFT": {
+      "symbol": "CBXU",
+      "standard": "ERC-721",
+      "network": "bsc-mainnet"
+    },
+    "EnvironmentNFT": {
+      "symbol": "CBXE",
+      "standard": "ERC-721 + ERC-2981",
+      "network": "bsc-mainnet"
+    }
+  }
+}

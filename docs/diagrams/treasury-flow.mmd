@@ -1,0 +1,7 @@
+%% Cobox treasury / revenue sweep — BNB on BNB Smart Chain
+flowchart LR
+    M[Paid Mints<br/>BNB in] --> P[pendingTreasuryWithdrawals]
+    P -->|withdrawTreasury permissionless| TR[treasury address<br/>BNB out]
+    FA[ADMIN_FINANCE_ROLE] -->|setTreasury| TR
+    FA -->|setMintPrice| M
+    FA -->|recoverUntrackedNative| TR
