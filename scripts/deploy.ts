@@ -45,6 +45,25 @@ async function main() {
   const usernameMintPrice = BigInt(process.env.USERNAME_MINT_PRICE || "0");
   const environmentMintPrice = BigInt(process.env.ENVIRONMENT_MINT_PRICE || "0");
 
+  // COBX token params
+  const cobxName = process.env.COBX_NAME || "Cobox";
+  const cobxSymbol = process.env.COBX_SYMBOL || "COBX";
+  const cobxOwner = process.env.COBX_OWNER || deployer.address;
+  const cobxInitialSupply = BigInt(process.env.COBX_INITIAL_SUPPLY || "1000000000");
+
+  // ---- 0. COBX token ----
+  console.log("\n→ Deploying COBX (ERC-20)...");
+  const COBX = await ethers.getContractFactory("COBX");
+  const cobx = await COBX.deploy(
+    cobxName,
+    cobxSymbol,
+    cobxOwner,
+    cobxInitialSupply
+  );
+  await cobx.waitForDeployment();
+  const cobxAddr = await cobx.getAddress();
+  console.log(`  ✓ COBX deployed: ${cobxAddr}`);
+
   // ---- 1. UsernameNFT ----
   console.log("\n→ Deploying UsernameNFT (CBXU)...");
   const UsernameNFT = await ethers.getContractFactory("UsernameNFT");
@@ -80,6 +99,13 @@ async function main() {
     admin,
     treasury,
     contracts: {
+      COBX: {
+        address: cobxAddr,
+        symbol: cobxSymbol,
+        standard: "ERC-20",
+        initialSupply: cobxInitialSupply.toString(),
+        owner: cobxOwner,
+      },
       UsernameNFT: {
         address: usernameAddr,
         symbol: "CBXU",

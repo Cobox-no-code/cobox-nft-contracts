@@ -29,6 +29,12 @@
     }
   },
   "contracts": {
+    "COBX": {
+      "symbol": "COBX",
+      "standard": "ERC-20",
+      "network": "bsc-mainnet",
+      "address": "0x8AE78dbD907FF0BDFb539aC41696190a600b66F1"
+    },
     "UsernameNFT": {
       "symbol": "CBXU",
       "standard": "ERC-721",

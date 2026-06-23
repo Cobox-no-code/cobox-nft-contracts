@@ -27,6 +27,43 @@ describe("Cobox NFT Contracts (BNB Smart Chain)", () => {
     return { username, environment, admin, treasury, user, sponsor, other };
   }
 
+  describe("COBX (ERC-20 token)", () => {
+    async function deployToken() {
+      const [owner, other] = await ethers.getSigners();
+      const COBX = await ethers.getContractFactory("COBX");
+      const supply = 1_000_000n;
+      const token = await COBX.deploy("Cobox", "COBX", owner.address, supply);
+      await token.waitForDeployment();
+      return { token, owner, other, supply };
+    }
+
+    it("has correct name, symbol and decimals", async () => {
+      const { token } = await deployToken();
+      expect(await token.name()).to.equal("Cobox");
+      expect(await token.symbol()).to.equal("COBX");
+      expect(await token.decimals()).to.equal(18n);
+    });
+
+    it("mints the full initial supply to the owner", async () => {
+      const { token, owner, supply } = await deployToken();
+      const expected = supply * 10n ** 18n;
+      expect(await token.totalSupply()).to.equal(expected);
+      expect(await token.balanceOf(owner.address)).to.equal(expected);
+    });
+
+    it("allows transfers between accounts", async () => {
+      const { token, owner, other } = await deployToken();
+      const amount = ethers.parseEther("100");
+      await token.connect(owner).transfer(other.address, amount);
+      expect(await token.balanceOf(other.address)).to.equal(amount);
+    });
+
+    it("has no public mint function (fixed supply)", async () => {
+      const { token } = await deployToken();
+      expect((token as any).mint).to.equal(undefined);
+    });
+  });
+
   describe("UsernameNFT (CBXU)", () => {
     it("has correct name and symbol", async () => {
       const { username } = await deployFixture();

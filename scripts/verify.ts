@@ -30,6 +30,20 @@ async function main() {
 
   console.log(`Verifying Cobox contracts on ${record.network} (BscScan)...\n`);
 
+  // COBX
+  if (contracts.COBX) {
+    console.log("→ Verifying COBX...");
+    await run("verify:verify", {
+      address: contracts.COBX.address,
+      constructorArguments: [
+        contracts.COBX.symbol === "COBX" ? "Cobox" : contracts.COBX.symbol,
+        contracts.COBX.symbol,
+        contracts.COBX.owner,
+        contracts.COBX.initialSupply,
+      ],
+    }).catch((e) => console.log(`  (skip) ${e.message}`));
+  }
+
   // UsernameNFT
   console.log("→ Verifying UsernameNFT...");
   await run("verify:verify", {

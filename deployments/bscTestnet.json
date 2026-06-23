@@ -1,0 +1,27 @@
+{
+  "network": "BNB Smart Chain Testnet",
+  "chainId": 97,
+  "blockExplorer": "https://testnet.bscscan.com",
+  "deployedAt": "2025-01-01T00:00:00.000Z",
+  "deployer": "0x0000000000000000000000000000000000000000",
+  "admin": "0x0000000000000000000000000000000000000000",
+  "treasury": "0x0000000000000000000000000000000000000000",
+  "contracts": {
+    "COBX": {
+      "address": "0x0000000000000000000000000000000000000000",
+      "symbol": "COBX",
+      "standard": "ERC-20"
+    },
+    "UsernameNFT": {
+      "address": "0x0000000000000000000000000000000000000000",
+      "symbol": "CBXU",
+      "mintPrice": "0"
+    },
+    "EnvironmentNFT": {
+      "address": "0x0000000000000000000000000000000000000000",
+      "symbol": "CBXE",
+      "mintPrice": "0"
+    }
+  },
+  "_note": "Template record. Real addresses are written automatically by scripts/deploy.ts after deployment to BNB Smart Chain Testnet."
+}

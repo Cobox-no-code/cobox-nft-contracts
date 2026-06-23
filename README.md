@@ -15,10 +15,11 @@ On-chain identity and creator-world NFT smart contracts for **Cobox** — a gami
 
 Cobox is a gaming and creator marketplace. This repository holds the **official source code** for the platform's two NFT contracts, both running on **BNB Smart Chain**:
 
-| Contract           | Symbol | Standard           | Purpose                                                                  |
-| ------------------ | ------ | ------------------ | ------------------------------------------------------------------------ |
-| **UsernameNFT**    | `CBXU` | ERC-721            | On-chain identity. One username NFT per wallet, always user-paid in BNB. |
-| **EnvironmentNFT** | `CBXE` | ERC-721 + ERC-2981 | Creator-minted worlds/environments with on-chain creator royalties.      |
+| Contract | Symbol | Standard | Purpose |
+|----------|--------|----------|---------|
+| **COBX** | `COBX` | ERC-20 | Cobox platform token. Fixed supply, fully minted at deployment. |
+| **UsernameNFT** | `CBXU` | ERC-721 | On-chain identity. One username NFT per wallet, always user-paid in BNB. |
+| **EnvironmentNFT** | `CBXE` | ERC-721 + ERC-2981 | Creator-minted worlds/environments with on-chain creator royalties. |
 
 Both inherit a shared revenue/treasury base, **`CoboxNFTRevenue`**, which routes all mint revenue (paid in BNB) to an on-chain treasury address that only a finance admin role can change.
 
@@ -48,10 +49,10 @@ This repository contains **only the smart-contract layer** of the Cobox platform
 
 ## Supported Networks
 
-| Network                     | Chain ID | Role                     | RPC                                               | Explorer                    |
-| --------------------------- | -------- | ------------------------ | ------------------------------------------------- | --------------------------- |
-| **BNB Smart Chain Mainnet** | `56`     | **Production (primary)** | `https://bsc-dataseed.bnbchain.org`               | https://bscscan.com         |
-| **BNB Smart Chain Testnet** | `97`     | Staging                  | `https://data-seed-prebsc-1-s1.bnbchain.org:8545` | https://testnet.bscscan.com |
+| Network | Chain ID | Role | RPC | Explorer |
+|---------|----------|------|-----|----------|
+| **BNB Smart Chain Mainnet** | `56` | **Production (primary)** | `https://bsc-dataseed.bnbchain.org` | https://bscscan.com |
+| **BNB Smart Chain Testnet** | `97` | Staging | `https://data-seed-prebsc-1-s1.bnbchain.org:8545` | https://testnet.bscscan.com |
 
 ---
 
@@ -59,15 +60,18 @@ This repository contains **only the smart-contract layer** of the Cobox platform
 
 Deployment addresses are written to [`deployments/`](./deployments) after each deploy and recorded below.
 
-| Network                          | UsernameNFT (CBXU)                           | EnvironmentNFT (CBXE)                        |
-| -------------------------------- | -------------------------------------------- | -------------------------------------------- |
-| **BNB Smart Chain Mainnet** (56) | `0xbaa0ef80cec0b2efc93cc7fb70e528b4366fba96` | `0x79D5be51CE95F2ca034a34a590aa739A10142ad6` |
-| **BNB Smart Chain Testnet** (97) | `0x...`                                      | `0x...`                                      |
+| Network | COBX (ERC-20) | UsernameNFT (CBXU) | EnvironmentNFT (CBXE) |
+|---------|---------------|--------------------|-----------------------|
+| **BNB Smart Chain Mainnet** (56) | [`0x8AE78dbD907FF0BDFb539aC41696190a600b66F1`](https://bscscan.com/address/0x8AE78dbD907FF0BDFb539aC41696190a600b66F1) | `0xbaa0ef80cec0b2efc93cc7fb70e528b4366fba96` | `0x79D5be51CE95F2ca034a34a590aa739A10142ad6` |
+| **BNB Smart Chain Testnet** (97) | `0x...` | `0x...` | `0x...` |
+
+> COBX is live and verifiable on BscScan. NFT addresses are recorded in `deployments/bscMainnet.json`; confirm each on BscScan before relying on it.
 
 ---
 
 ## Features
 
+- **Platform token (COBX)** — A fixed-supply **ERC-20** token on BNB Smart Chain, fully minted to the owner at deployment with no further minting. Live at [`0x8AE78dbD…b66F1`](https://bscscan.com/address/0x8AE78dbD907FF0BDFb539aC41696190a600b66F1).
 - **On-chain identity** — Username NFTs (`CBXU`) provide a wallet-bound, transferable handle on BNB Smart Chain. Enforced one-per-wallet, validated charset (`a–z`, `0–9`, `_`), reservation and ban support.
 - **Creator royalties** — Environment NFTs (`CBXE`) implement **ERC-2981**, with royalties capped on-chain (≤ 50%) and payable to the original creator.
 - **BNB treasury routing** — All mint revenue accrues in BNB and can only be swept to an on-chain `treasury` address, changeable solely by `ADMIN_FINANCE_ROLE`. The sweeper needs no privileged role.
@@ -82,6 +86,7 @@ Deployment addresses are written to [`deployments/`](./deployments) after each d
 cobox-nft-contracts/
 ├── contracts/
 │   ├── CoboxNFTRevenue.sol     # Shared revenue/treasury base (abstract)
+│   ├── COBX.sol                # COBX — platform token (ERC-20)
 │   ├── UsernameNFT.sol         # CBXU — on-chain identity (ERC-721)
 │   └── EnvironmentNFT.sol      # CBXE — creator worlds (ERC-721 + ERC-2981)
 ├── scripts/
@@ -104,7 +109,6 @@ cobox-nft-contracts/
 ## Quick Start
 
 ### Prerequisites
-
 - Node.js ≥ 18
 - A funded deployer wallet on BNB Smart Chain (BNB for gas)
 - A [BscScan API key](https://bscscan.com/myapikey) for verification

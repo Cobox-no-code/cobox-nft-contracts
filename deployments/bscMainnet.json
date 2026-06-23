@@ -7,6 +7,11 @@
   "admin": "0x0000000000000000000000000000000000000000",
   "treasury": "0x0000000000000000000000000000000000000000",
   "contracts": {
+    "COBX": {
+      "address": "0x8AE78dbD907FF0BDFb539aC41696190a600b66F1",
+      "symbol": "COBX",
+      "standard": "ERC-20"
+    },
     "UsernameNFT": {
       "address": "0xbaa0ef80cec0b2efc93cc7fb70e528b4366fba96",
       "symbol": "CBXU",
@@ -18,5 +23,5 @@
       "mintPrice": "0"
     }
   },
-  "_note": "Verify each address on https://bscscan.com before publishing. Confirm the contract-to-address mapping is correct (CBXU = UsernameNFT, CBXE = EnvironmentNFT)."
+  "_note": "Verify each address on https://bscscan.com before publishing. Confirm the contract-to-address mapping is correct (COBX = ERC-20 token, CBXU = UsernameNFT, CBXE = EnvironmentNFT)."
 }
